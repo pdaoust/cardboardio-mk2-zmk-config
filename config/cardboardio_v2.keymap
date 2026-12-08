@@ -1,0 +1,140 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        combo_f1 {
+            key-positions = <0 12>;
+            bindings = <&kp F1>;
+        };
+
+        combo_f2 {
+            key-positions = <1 13>;
+            bindings = <&kp F2>;
+        };
+
+        combo_f3 {
+            key-positions = <2 14>;
+            bindings = <&kp F3>;
+        };
+
+        combo_f4 {
+            key-positions = <3 15>;
+            bindings = <&kp F4>;
+        };
+
+        combo_f5 {
+            key-positions = <4 16>;
+            bindings = <&kp F5>;
+        };
+
+        combo_f6 {
+            key-positions = <5 17>;
+            bindings = <&kp F6>;
+        };
+
+        combo_f7 {
+            key-positions = <6 18>;
+            bindings = <&kp F7>;
+        };
+
+        combo_f8 {
+            key-positions = <7 19>;
+            bindings = <&kp F8>;
+        };
+
+        combo_f9 {
+            key-positions = <8 20>;
+            bindings = <&kp F9>;
+        };
+
+        combo_f10 {
+            key-positions = <9 21>;
+            bindings = <&kp F10>;
+        };
+
+        combo_f11 {
+            key-positions = <10 22>;
+            bindings = <&kp F11>;
+        };
+
+        combo_f12 {
+            key-positions = <11 23>;
+            bindings = <&kp F12>;
+        };
+
+        combo_mute {
+            key-positions = <12 24>;
+            bindings = <&kp C_MUTE>;
+        };
+
+        combo_vol_dn {
+            key-positions = <13 25>;
+            bindings = <&kp C_VOL_DN>;
+        };
+
+        combo_vol_up {
+            key-positions = <14 26>;
+            bindings = <&kp C_VOL_UP>;
+        };
+
+        combo_bright_dn {
+            key-positions = <15 27>;
+            bindings = <&kp C_BRI_DN>;
+        };
+
+        combo_bright_up {
+            key-positions = <16 28>;
+            bindings = <&kp C_BRI_UP>;
+        };
+
+        combo_bt1 {
+            key-positions = <18 30>;
+            bindings = <&bt BT_SEL 0>;
+        };
+
+        combo_bt2 {
+            key-positions = <19 31>;
+            bindings = <&bt BT_SEL 1>;
+        };
+
+        combo_bt3 {
+            key-positions = <20 32>;
+            bindings = <&bt BT_SEL 2>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "Base";
+            // | ESC | Q | W | E | R      |       | T   |      | Y     | U   | I    | O   | P     | -      |
+            // | TAB | A | S | D | F      |       | G   |      | H     | J   | K    | L   | ;     | '      |
+            // | GUI | Z | X | C | V      |       | B   |      | N     | M   | .    | ,   | FSLH  | BSLH   |
+            //                   | Extras | SHIFT | ALT | CTRL | ENTER | SPC | CTRL | ALT | SHIFT | Extras |
+            bindings = <
+                &kp ESC   &kp Q  &kp W  &kp E  &kp R             &kp T                &kp Y    &kp U      &kp I      &kp O      &kp P      &kp MINUS
+                &kp TAB   &kp A  &kp S  &kp D  &kp F             &kp G                &kp H    &kp J      &kp K      &kp L      &kp SEMI   &kp SQT
+                &kp LGUI  &kp Z  &kp X  &kp C  &kp V             &kp B                &kp N    &kp M      &kp DOT    &kp COMMA  &kp FSLH   &kp BSLH
+                                               &mo 1  &kp LSHFT  &kp LALT  &kp LCTRL  &kp RET  &kp SPACE  &kp RCTRL  &kp LALT   &kp RSHFT  &mo 1
+            >;
+        };
+
+        extras {
+            display-name = "Extras";
+            // | ` | 1 | 2 | 3 | 4     |   | 5     |   | 6    | 7    | 8    | 9     | 0     | = |
+            // |   |   |   |   | ALTGR |   | PSCRN |   | [    | HOME | UP   | END   | PG_UP | ] |
+            // |   |   |   |   |       |   | DEL   |   | BSPC | LEFT | DOWN | RIGHT | PG_DN |   |
+            //                 |       |   |       |   |      |      |      |       |       |   |
+            bindings = <
+                &kp GRAVE  &kp N1  &kp N2  &kp N3  &kp N4            &kp N5             &kp N6    &kp N7    &kp N8    &kp N9     &kp N0     &kp EQUAL
+                &trans     &trans  &trans  &trans  &kp RALT          &kp PSCRN          &kp LBKT  &kp HOME  &kp UP    &kp END    &kp PG_UP  &kp RBKT
+                &trans     &trans  &trans  &trans  &trans            &kp DEL            &kp BSPC  &kp LEFT  &kp DOWN  &kp RIGHT  &kp PG_DN  &trans
+                                                   &trans    &trans  &trans     &trans  &trans    &trans    &trans    &trans     &trans     &trans
+            >;
+        };
+    };
+};
